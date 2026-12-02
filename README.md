@@ -40,6 +40,8 @@ All datasets are synthetic and use an 80/20 train/test split.
 - Built on the same tree, extended with `max_features`: a random subset of features is considered at every split.
 - `MyRandomForest` trains `n_estimators` trees (default 10), each on a bootstrap sample of the training data, and predicts by majority vote.
 - Evaluation: classification report, confusion matrix, and decision boundaries on train and test data drawn with a `meshgrid`.
+- Note: with only 2 features the default `max_features=10` is capped at 2, so every split sees all features and only the bagging part has an effect in this demo. Feature subsampling matters on datasets with more features.
+- Trees and bootstrap samples are not seeded, so exact numbers vary slightly between runs.
 
 ### Gradient Boosting
 - `MyDecisionTreeRegressor` is a regression tree that splits by variance reduction.
